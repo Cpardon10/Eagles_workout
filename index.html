@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pulse &amp; Iron | Modern Workout Hub</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e2e',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        },
+                        lime: {
+                            400: '#a3e635',
+                            500: '#84cc16',
+                        },
+                        amber: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Subtle custom scrollbar for dark theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+
+        /* Smooth card fade-in animation on filter */
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: translateY(10px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .card-animate {
+            animation: fadeInScale 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Modal entrance transition */
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        .modal-animate {
+            animation: modalIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-lime-400 selection:text-slate-950 min-h-screen flex flex-col">
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-lime-400 to-amber-400 flex items-center justify-center shadow-lg shadow-lime-400/20 group-hover:scale-105 transition-transform">
+                        <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tight text-white">
+                        Pulse <span class="text-lime-400">&amp;</span> Iron
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#workouts" class="text-sm font-medium text-slate-300 hover:text-lime-400 transition-colors">Workouts</a>
+                    <a href="#categories" class="text-sm font-medium text-slate-300 hover:text-lime-400 transition-colors">Categories</a>
+                    <a href="#about" class="text-sm font-medium text-slate-300 hover:text-lime-400 transition-colors">About</a>
+                    <a href="#workouts" class="px-4 py-2 rounded-xl bg-lime-400 hover:bg-lime-500 text-slate-950 font-semibold text-sm transition-all shadow-md shadow-lime-400/20">
+                        Explore Plans
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">
+                    <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-slate-900 px-4 pt-3 pb-4 space-y-2">
+            <a href="#workouts" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-lime-400">Workouts</a>
+            <a href="#categories" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-lime-400">Categories</a>
+            <a href="#about" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-lime-400">About</a>
+            <a href="#workouts" class="mobile-link block mt-2 px-4 py-2.5 rounded-xl bg-lime-400 text-slate-950 font-semibold text-center">Explore Plans</a>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <section class="relative overflow-hidden border-b border-slate-800/60">
+            <!-- Decorative ambient glow -->
+            <div class="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
+                <div class="absolute -top-32 left-1/4 w-96 h-96 bg-lime-400/10 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-amber-400/10 rounded-full blur-3xl"></div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+                <div class="max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-700/80 text-lime-400 text-xs font-semibold uppercase tracking-wider mb-6">
+                        <span class="w-2 h-2 rounded-full bg-lime-400 animate-pulse"></span>
+                        Starter Training Hub &bull; v1.0
+                    </div>
+                    <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white leading-tight">
+                        Train Smarter.<br>
+                        Build <span class="text-transparent bg-clip-text bg-gradient-to-r from-lime-400 to-amber-400">Real Momentum.</span>
+                    </h1>
+                    <p class="mt-6 text-lg sm:text-xl text-slate-400 leading-relaxed max-w-2xl">
+                        Explore structured routines across Cardio, Weight Lifting, HIIT, and Mobility. Click any workout card to inspect exercises, sets, reps, and rest times.
+                    </p>
+                    <div class="mt-10 flex flex-wrap gap-4">
+                        <a href="#workouts" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-lime-400 hover:bg-lime-500 text-slate-950 font-bold text-base transition-all shadow-lg shadow-lime-400/25 hover:-translate-y-0.5">
+                            Browse Workouts
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="#about" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-semibold text-base transition-all">
+                            How It Works
+                        </a>
+                    </div>
+
+                    <!-- Quick Metrics -->
+                    <div class="mt-14 pt-8 border-t border-slate-800/80 grid grid-cols-3 gap-6 max-w-lg">
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-white">8+</p>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1">Structured Plans</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-lime-400">4</p>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1">Training Pillars</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-amber-400">100%</p>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1">Free &amp; Static</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category Overview Strip -->
+        <section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-b border-slate-800/60">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-lime-400/50 transition-colors">
+                    <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center mb-3">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-base font-bold text-white">Cardio</h3>
+                    <p class="text-sm text-slate-400 mt-1">Endurance runs, tempo pacing, and aerobic conditioning.</p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-lime-400/50 transition-colors">
+                    <div class="w-10 h-10 rounded-xl bg-lime-400/15 text-lime-400 flex items-center justify-center mb-3">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 12h12M4 9v6M20 9v6M2 10.5v3M22 10.5v3" />
+                        </svg>
+                    </div>
+                    <h3 class="text-base font-bold text-white">Weight Lifting</h3>
+                    <p class="text-sm text-slate-400 mt-1">Progressive overload splits for strength and hypertrophy.</p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-amber-400/50 transition-colors">
+                    <div class="w-10 h-10 rounded-xl bg-amber-400/15 text-amber-400 flex items-center justify-center mb-3">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-base font-bold text-white">HIIT</h3>
+                    <p class="text-sm text-slate-400 mt-1">High-output intervals built to torch calories fast.</p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-emerald-400/50 transition-colors">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-400/15 text-emerald-400 flex items-center justify-center mb-3">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707" />
+                        </svg>
+                    </div>
+                    <h3 class="text-base font-bold text-white">Mobility</h3>
+                    <p class="text-sm text-slate-400 mt-1">Joint health, flexibility flows, and active recovery.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Workouts Directory & Interactive Filter -->
+        <section id="workouts" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Featured Workouts</h2>
+                    <p class="text-slate-400 mt-2">Filter by training style and select any card for the full exercise breakdown.</p>
+                </div>
+
+                <!-- Interactive Filter Buttons -->
+                <div id="filter-container" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter workouts by category">
+                    <button data-filter="All" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-lime-400 text-slate-950 shadow-md shadow-lime-400/20">
+                        All
+                    </button>
+                    <button data-filter="Cardio" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600 hover:text-white">
+                        Cardio
+                    </button>
+                    <button data-filter="Weight Lifting" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600 hover:text-white">
+                        Weight Lifting
+                    </button>
+                    <button data-filter="HIIT" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600 hover:text-white">
+                        HIIT
+                    </button>
+                    <button data-filter="Mobility" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600 hover:text-white">
+                        Mobility
+                    </button>
+                </div>
+            </div>
+
+            <!-- Responsive Cards Grid -->
+            <div id="workouts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated dynamically via JavaScript -->
+            </div>
+        </section>
+
+        <!-- About / GitHub Starter Info -->
+        <section id="about" class="bg-slate-900/50 border-t border-slate-800/80 py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="rounded-3xl bg-gradient-to-br from-slate-900 to-slate-850 border border-slate-800 p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+                    <div class="max-w-2xl">
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Ready to Collaborate on GitHub?</h2>
+                        <p class="text-slate-400 mt-3 leading-relaxed">
+                            <strong class="text-slate-200">Pulse &amp; Iron</strong> is built as a single, self-contained HTML file with zero build steps required. Upload this file as <code class="px-2 py-0.5 rounded bg-slate-950 text-lime-400 text-sm">index.html</code> to your GitHub repository, enable GitHub Pages, and invite collaborators to add new workouts!
+                        </p>
+                    </div>
+                    <a href="#workouts" class="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold text-sm transition-colors">
+                        Back to Workouts
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-800/80 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <span class="text-sm font-bold text-white">Pulse <span class="text-lime-400">&amp;</span> Iron</span>
+                <span class="text-slate-600">&bull;</span>
+                <span class="text-xs text-slate-500">GitHub Pages Starter Template</span>
+            </div>
+            <p class="text-xs text-slate-500">&copy; 2026 Pulse &amp; Iron. Built with HTML, Tailwind CSS &amp; Vanilla JS.</p>
+        </div>
+    </footer>
+
+    <!-- Workout Detail Modal -->
+    <div id="workout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <!-- Backdrop -->
+        <div id="modal-backdrop" class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm"></div>
+
+        <!-- Modal Panel -->
+        <div class="relative w-full max-w-2xl max-h-[90vh] flex flex-col bg-slate-900 border border-slate-700/80 rounded-3xl shadow-2xl overflow-hidden modal-animate">
+            <!-- Modal Header -->
+            <div class="px-6 py-5 border-b border-slate-800 flex items-start justify-between gap-4 bg-slate-900/95">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span id="modal-category" class="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide"></span>
+                        <span id="modal-difficulty" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700"></span>
+                    </div>
+                    <h3 id="modal-title" class="text-2xl font-extrabold text-white"></h3>
+                    <p id="modal-meta" class="text-sm text-slate-400 mt-1"></p>
+                </div>
+                <button id="modal-close-btn" aria-label="Close modal" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Body (Scrollable) -->
+            <div class="p-6 overflow-y-auto space-y-5">
+                <p id="modal-description" class="text-slate-300 text-sm sm:text-base leading-relaxed"></p>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-lime-400 mb-3">Exercise Breakdown</h4>
+                    <div class="overflow-x-auto rounded-2xl border border-slate-800">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-950/70 text-xs uppercase tracking-wider text-slate-400 border-b border-slate-800">
+                                    <th class="py-3 px-4 font-semibold">Exercise</th>
+                                    <th class="py-3 px-3 font-semibold text-center">Sets</th>
+                                    <th class="py-3 px-3 font-semibold text-center">Reps / Time</th>
+                                    <th class="py-3 px-4 font-semibold text-right">Rest</th>
+                                </tr>
+                            </thead>
+                            <tbody id="modal-exercises" class="divide-y divide-slate-800/80 text-sm">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-6 py-4 border-t border-slate-800 bg-slate-950/50 flex justify-end">
+                <button id="modal-done-btn" class="px-6 py-2.5 rounded-xl bg-lime-400 hover:bg-lime-500 text-slate-950 font-bold text-sm transition-colors">
+                    Close Workout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vanilla JavaScript Application Logic -->
+    <script>
+        // Workout Data Array (Easy to edit or expand for GitHub collaborators!)
+        const workouts = [
+            {
+                id: 1,
+                title: "Upper Body Power Builder",
+                category: "Weight Lifting",
+                difficulty: "Intermediate",
+                duration: "50 min",
+                calories: "380 kcal",
+                equipment: "Barbell, Dumbbells, Bench",
+                description: "A balanced push-and-pull strength session focused on compound upper-body movements with controlled tempo and progressive overload.",
+                exercises: [
+                    { name: "Barbell Bench Press", sets: "4", reps: "6-8", rest: "90 sec" },
+                    { name: "Bent-Over Dumbbell Rows", sets: "4", reps: "8-10", rest: "75 sec" },
+                    { name: "Overhead Shoulder Press", sets: "3", reps: "8-10", rest: "75 sec" },
+                    { name: "Weighted Pull-Ups / Lat Pulldown", sets: "3", reps: "8-12", rest: "60 sec" },
+                    { name: "Dumbbell Hammer Curls", sets: "3", reps: "12", rest: "45 sec" }
+                ]
+            },
+            {
+                id: 2,
+                title: "Endurance Tempo Run",
+                category: "Cardio",
+                difficulty: "All Levels",
+                duration: "35 min",
+                calories: "420 kcal",
+                equipment: "Running Shoes / Treadmill",
+                description: "Improve your aerobic threshold and running economy by alternating between an easy conversational warm-up and a steady tempo pace.",
+                exercises: [
+                    { name: "Dynamic Leg Swings & Walking", sets: "1", reps: "5 min", rest: "None" },
+                    { name: "Easy Jog Warm-Up", sets: "1", reps: "5 min", rest: "None" },
+                    { name: "Steady Tempo Pace (7/10 Effort)", sets: "1", reps: "20 min", rest: "None" },
+                    { name: "Cool-Down Walk & Calf Stretch", sets: "1", reps: "5 min", rest: "None" }
+                ]
+            },
+            {
+                id: 3,
+                title: "Ignite 20-Minute HIIT",
+                category: "HIIT",
+                difficulty: "Advanced",
+                duration: "20 min",
+                calories: "320 kcal",
+                equipment: "Bodyweight Only",
+                description: "High-intensity intervals designed to spike your heart rate, maximize calorie burn, and test your mental grit with minimal rest.",
+                exercises: [
+                    { name: "Burpees to Tuck Jump", sets: "4", reps: "40 sec", rest: "20 sec" },
+                    { name: "Mountain Climbers (Fast)", sets: "4", reps: "40 sec", rest: "20 sec" },
+                    { name: "Alternating Jump Lunges", sets: "4", reps: "40 sec", rest: "20 sec" },
+                    { name: "Plank Jacks", sets: "4", reps: "40 sec", rest: "20 sec" },
+                    { name: "High Knees Sprint", sets: "4", reps: "40 sec", rest: "20 sec" }
+                ]
+            },
+            {
+                id: 4,
+                title: "Full-Body Morning Flow",
+                category: "Mobility",
+                difficulty: "Beginner",
+                duration: "15 min",
+                calories: "85 kcal",
+                equipment: "Yoga Mat",
+                description: "Wake up stiff joints, decompress the spine, and improve hip and shoulder range of motion to prepare your body for the day.",
+                exercises: [
+                    { name: "Cat-Cow Spinal Waves", sets: "2", reps: "60 sec", rest: "15 sec" },
+                    { name: "World's Greatest Stretch", sets: "2", reps: "5 / side", rest: "15 sec" },
+                    { name: "90/90 Hip Rotations", sets: "2", reps: "8 / side", rest: "15 sec" },
+                    { name: "Thread the Needle", sets: "2", reps: "45 sec / side", rest: "15 sec" },
+                    { name: "Deep Squat Hold", sets: "2", reps: "60 sec", rest: "30 sec" }
+                ]
+            },
+            {
+                id: 5,
+                title: "Lower Body Strength & Glutes",
+                category: "Weight Lifting",
+                difficulty: "Intermediate",
+                duration: "55 min",
+                calories: "440 kcal",
+                equipment: "Barbell, Dumbbells",
+                description: "Build lower-body power and joint stability through foundational squat and hinge patterns paired with unilateral accessories.",
+                exercises: [
+                    { name: "Barbell Back Squat", sets: "4", reps: "6-8", rest: "120 sec" },
+                    { name: "Romanian Deadlifts (RDL)", sets: "4", reps: "8-10", rest: "90 sec" },
+                    { name: "Bulgarian Split Squats", sets: "3", reps: "10 / leg", rest: "75 sec" },
+                    { name: "Walking Dumbbell Lunges", sets: "3", reps: "12 / leg", rest: "60 sec" },
+                    { name: "Standing Calf Raises", sets: "3", reps: "15", rest: "45 sec" }
+                ]
+            },
+            {
+                id: 6,
+                title: "Rowing & Bike Intervals",
+                category: "Cardio",
+                difficulty: "Intermediate",
+                duration: "30 min",
+                calories: "390 kcal",
+                equipment: "Rowing Machine / Stationary Bike",
+                description: "Low-impact cardiovascular conditioning that builds aerobic power and mental endurance without pounding on your joints.",
+                exercises: [
+                    { name: "Easy Aerobic Spin / Row", sets: "1", reps: "5 min", rest: "None" },
+                    { name: "Moderate-Hard Effort", sets: "5", reps: "2 min", rest: "1 min easy" },
+                    { name: "All-Out Sprint Finish", sets: "2", reps: "30 sec", rest: "60 sec easy" },
+                    { name: "Recovery Cool-Down", sets: "1", reps: "5 min", rest: "None" }
+                ]
+            },
+            {
+                id: 7,
+                title: "Kettlebell Tabata Blitz",
+                category: "HIIT",
+                difficulty: "Intermediate",
+                duration: "24 min",
+                calories: "340 kcal",
+                equipment: "1 Medium Kettlebell",
+                description: "Fast-paced 20-seconds-on, 10-seconds-off Tabata rounds combining explosive hip hinges with core stability.",
+                exercises: [
+                    { name: "Kettlebell Swings", sets: "4", reps: "20 sec", rest: "10 sec" },
+                    { name: "Goblet Squats", sets: "4", reps: "20 sec", rest: "10 sec" },
+                    { name: "Single-Arm Thrusters (L/R)", sets: "4", reps: "20 sec", rest: "10 sec" },
+                    { name: "Russian Twists", sets: "4", reps: "20 sec", rest: "10 sec" }
+                ]
+            },
+            {
+                id: 8,
+                title: "Post-Workout Recovery",
+                category: "Mobility",
+                difficulty: "All Levels",
+                duration: "20 min",
+                calories: "70 kcal",
+                equipment: "Mat, Foam Roller (Optional)",
+                description: "Downshift your nervous system after heavy lifting or cardio sessions with slow breathing and targeted static stretches.",
+                exercises: [
+                    { name: "Foam Roll Upper Back & Quads", sets: "1", reps: "3 min", rest: "None" },
+                    { name: "Pigeon Pose (Glute Stretch)", sets: "2", reps: "60 sec / side", rest: "15 sec" },
+                    { name: "Seated Hamstring Fold", sets: "2", reps: "60 sec", rest: "15 sec" },
+                    { name: "Doorway Chest Opener", sets: "2", reps: "45 sec", rest: "15 sec" },
+                    { name: "Box Breathing (4-4-4-4)", sets: "1", reps: "3 min", rest: "None" }
+                ]
+            }
+        ];
+
+        // Category badge color mapping
+        const categoryStyles = {
+            "Cardio": "bg-sky-500/15 text-sky-400 border border-sky-500/30",
+            "Weight Lifting": "bg-lime-400/15 text-lime-400 border border-lime-400/30",
+            "HIIT": "bg-amber-400/15 text-amber-400 border border-amber-400/30",
+            "Mobility": "bg-emerald-400/15 text-emerald-400 border border-emerald-400/30"
+        };
+
+        // DOM Elements
+        const workoutsGrid = document.getElementById('workouts-grid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const modal = document.getElementById('workout-modal');
+        const modalBackdrop = document.getElementById('modal-backdrop');
+        const modalCloseBtn = document.getElementById('modal-close-btn');
+        const modalDoneBtn = document.getElementById('modal-done-btn');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIconOpen = document.getElementById('menu-icon-open');
+        const menuIconClose = document.getElementById('menu-icon-close');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        // Render workout cards based on selected category filter
+        function renderWorkouts(filter = 'All') {
+            const filtered = filter === 'All'
+                ? workouts
+                : workouts.filter(w => w.category === filter);
+
+            workoutsGrid.innerHTML = filtered.map((workout, index) => {
+                const badgeClass = categoryStyles[workout.category] || "bg-slate-800 text-slate-300";
+                return `
+                    <article
+                        class="card-animate group flex flex-col justify-between p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-lime-400/60 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-xl hover:shadow-lime-400/5"
+                        style="animation-delay: ${index * 45}ms"
+                        data-id="${workout.id}"
+                        tabindex="0"
+                        role="button"
+                        aria-label="View details for ${workout.title}"
+                    >
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wide ${badgeClass}">
+                                    ${workout.category}
+                                </span>
+                                <span class="text-xs font-medium text-slate-400">${workout.difficulty}</span>
+                            </div>
+
+                            <h3 class="text-xl font-bold text-white group-hover:text-lime-400 transition-colors">
+                                ${workout.title}
+                            </h3>
+                            <p class="text-sm text-slate-400 mt-2 line-clamp-2 leading-relaxed">
+                                ${workout.description}
+                            </p>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs sm:text-sm text-slate-300">
+                            <div class="flex items-center gap-4">
+                                <span class="inline-flex items-center gap-1.5">
+                                    <svg class="w-4 h-4 text-lime-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    ${workout.duration}
+                                </span>
+                                <span class="inline-flex items-center gap-1.5">
+                                    <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
+                                    </svg>
+                                    ${workout.calories}
+                                </span>
+                            </div>
+                            <span class="text-lime-400 font-semibold group-hover:translate-x-1 transition-transform">
+                                View &rarr;
+                            </span>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            // Attach click & keyboard listeners to newly rendered cards
+            document.querySelectorAll('#workouts-grid article').forEach(card => {
+                card.addEventListener('click', () => openModal(Number(card.dataset.id)));
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openModal(Number(card.dataset.id));
+                    }
+                });
+            });
+        }
+
+        // Handle Filter Button Clicks
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const selectedFilter = btn.dataset.filter;
+
+                // Update active button styling
+                filterButtons.forEach(b => {
+                    b.classList.remove('active', 'bg-lime-400', 'text-slate-950', 'shadow-md', 'shadow-lime-400/20');
+                    b.classList.add('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
+                });
+                btn.classList.add('active', 'bg-lime-400', 'text-slate-950', 'shadow-md', 'shadow-lime-400/20');
+                btn.classList.remove('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
+
+                renderWorkouts(selectedFilter);
+            });
+        });
+
+        // Open Workout Detail Modal
+        function openModal(workoutId) {
+            const workout = workouts.find(w => w.id === workoutId);
+            if (!workout) return;
+
+            const badgeEl = document.getElementById('modal-category');
+            badgeEl.textContent = workout.category;
+            badgeEl.className = `px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide ${categoryStyles[workout.category] || ''}`;
+
+            document.getElementById('modal-difficulty').textContent = workout.difficulty;
+            document.getElementById('modal-title').textContent = workout.title;
+            document.getElementById('modal-meta').textContent = `${workout.duration}  •  ${workout.calories}  •  Equipment: ${workout.equipment}`;
+            document.getElementById('modal-description').textContent = workout.description;
+
+            const tbody = document.getElementById('modal-exercises');
+            tbody.innerHTML = workout.exercises.map(ex => `
+                <tr class="hover:bg-slate-800/40 transition-colors">
+                    <td class="py-3 px-4 font-medium text-white">${ex.name}</td>
+                    <td class="py-3 px-3 text-center text-lime-400 font-semibold">${ex.sets}</td>
+                    <td class="py-3 px-3 text-center text-slate-300">${ex.reps}</td>
+                    <td class="py-3 px-4 text-right text-amber-400 font-medium">${ex.rest}</td>
+                </tr>
+            `).join('');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        // Close Modal
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        modalCloseBtn.addEventListener('click', closeModal);
+        modalDoneBtn.addEventListener('click', closeModal);
+        modalBackdrop.addEventListener('click', closeModal);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+
+        // Mobile Navigation Toggle
+        function toggleMobileMenu() {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden', !isHidden);
+            menuIconOpen.classList.toggle('hidden', isHidden);
+            menuIconClose.classList.toggle('hidden', !isHidden);
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) {
+                    toggleMobileMenu();
+                }
+            });
+        });
+
+        // Initial Render
+        renderWorkouts('All');
+    </script>
+</body>
+</html>
